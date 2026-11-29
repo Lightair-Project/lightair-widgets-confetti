@@ -1,0 +1,43 @@
+@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage-grotesque-700-latin.woff) format('woff');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage-grotesque-800-latin.woff) format('woff');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'DM Sans';src:url(fonts/dm-sans-500-latin.woff) format('woff');font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:'DM Sans';src:url(fonts/dm-sans-700-latin.woff) format('woff');font-weight:700;font-style:normal;font-display:block}
+/* The packs' shared base, put in front of every widget's own style.css when a pack is built. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img.emote { display: inline-block; vertical-align: middle; }
+/* Reduce motion (the widget's setting, or the computer's): entrances become short fades, and
+   nothing loops. A widget's own CSS can refine this under .reduce-motion. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 160ms !important;
+}
+
+/* Confetti: midnight plates with a gold ring, Bricolage Grotesque and DM Sans. */
+.w { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500; color: #FFF8E6; }
+.disp { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; }
+.stage { position: absolute; inset: 0; }
+.pl { position: absolute; background: var(--plate); box-shadow: inset 0 0 0 2px rgba(247,201,72,.55), 0 10px 28px rgba(0,0,0,.4); animation: cf-pop .35s ease-out both; }
+.tag { display: inline-block; flex: none; background: var(--acc); color: var(--on); border-radius: 8px; padding: 0 12px; font-size: calc(20px * var(--s)); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; white-space: nowrap; }
+.mist { color: #B9C0E8; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc { position: absolute; left: 0; top: 0; }
+@keyframes cf-pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes cf-fade { from { opacity: 0; } to { opacity: 1; } }
+.reduce-motion .pl { animation: cf-fade .2s both !important; }
+
+.plate { inset: 10px; border-radius: 28px; overflow: hidden; }
+.view { position: absolute; inset: 0; padding: 26px 30px 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 0, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 82%, transparent 100%); }
+.roll { will-change: transform; }
+.roll.go { transition-property: transform; transition-timing-function: linear; }
+.h1 { font-size: calc(46px * var(--s)); line-height: 1.05; }
+.sub { font-size: calc(24px * var(--s)); margin-top: 6px; }
+.sec { margin-top: 22px; }
+.nm { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: calc(32px * var(--s)); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nm:first-of-type { margin-top: 8px; }
+.nm i { font-style: normal; font-family: 'DM Sans', sans-serif; font-weight: 500; color: #B9C0E8; font-size: .75em; }
+.empty { margin-top: 20px; font-size: calc(24px * var(--s)); }
+.burst { position: absolute; inset: 0; pointer-events: none; }
+.burst .pc { opacity: 1; transform: translate(var(--tx), var(--ty)) rotate(var(--r)); }

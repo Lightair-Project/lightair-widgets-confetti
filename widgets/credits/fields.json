@@ -1,0 +1,106 @@
+{
+ "title": {
+  "type": "text",
+  "label": "Title",
+  "value": "Thank you for the year",
+  "group": "Credits"
+ },
+ "subtitle": {
+  "type": "text",
+  "label": "Line under it",
+  "value": "Everyone who showed up on this stream",
+  "group": "Credits"
+ },
+ "supportersWord": {
+  "type": "text",
+  "label": "Supporters heading",
+  "value": "Top supporters",
+  "group": "Credits"
+ },
+ "subsWord": {
+  "type": "text",
+  "label": "Subscribers heading",
+  "value": "Subscribers",
+  "group": "Credits"
+ },
+ "raidersWord": {
+  "type": "text",
+  "label": "Raiders heading",
+  "value": "Raiders",
+  "group": "Credits"
+ },
+ "friendsWord": {
+  "type": "text",
+  "label": "Word after a raider's name",
+  "value": "and {n} friends",
+  "group": "Credits"
+ },
+ "maxPerSection": {
+  "type": "number",
+  "label": "Most names in each part",
+  "value": 12,
+  "min": 1,
+  "max": 100,
+  "group": "Credits"
+ },
+ "bitsWorth": {
+  "type": "number",
+  "label": "Each 100 bits count as (money, for ranking)",
+  "value": 1,
+  "min": 0,
+  "group": "Credits"
+ },
+ "seconds": {
+  "type": "number",
+  "label": "Seconds for the whole roll",
+  "value": 40,
+  "min": 5,
+  "max": 600,
+  "group": "Credits"
+ },
+ "roll": {
+  "type": "button",
+  "label": "Roll the credits",
+  "group": "Credits"
+ },
+ "back": {
+  "type": "button",
+  "label": "Back to the top",
+  "group": "Credits"
+ },
+ "clear": {
+  "type": "button",
+  "label": "Start collecting again",
+  "group": "Credits"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Accent",
+  "value": "#F7C948",
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Plate opacity",
+  "value": 94,
+  "min": 50,
+  "max": 100,
+  "step": 1,
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 140,
+  "step": 5,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}

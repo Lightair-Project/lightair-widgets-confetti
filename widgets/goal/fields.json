@@ -1,0 +1,87 @@
+{
+ "title": {
+  "type": "text",
+  "label": "Title",
+  "value": "New followers this year",
+  "group": "Goal"
+ },
+ "tagText": {
+  "type": "text",
+  "label": "Label",
+  "value": "Goal",
+  "group": "Goal"
+ },
+ "counts": {
+  "type": "dropdown",
+  "label": "Counts",
+  "value": "follow",
+  "options": {
+   "follow": "Follows",
+   "sub": "Subs",
+   "paid": "Donations (money)",
+   "cheer": "Cheers (bits)"
+  },
+  "group": "Goal"
+ },
+ "target": {
+  "type": "number",
+  "label": "Target",
+  "value": 2000,
+  "min": 1,
+  "group": "Goal"
+ },
+ "startAt": {
+  "type": "number",
+  "label": "Already have",
+  "value": 0,
+  "min": 0,
+  "group": "Goal"
+ },
+ "ofWord": {
+  "type": "text",
+  "label": "Word between the numbers",
+  "value": "of",
+  "group": "Goal"
+ },
+ "countTests": {
+  "type": "checkbox",
+  "label": "Count test events",
+  "value": false,
+  "group": "Goal"
+ },
+ "reset": {
+  "type": "button",
+  "label": "Start counting again",
+  "group": "Goal"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Accent",
+  "value": "#F7C948",
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Plate opacity",
+  "value": 94,
+  "min": 50,
+  "max": 100,
+  "step": 1,
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 140,
+  "step": 5,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}

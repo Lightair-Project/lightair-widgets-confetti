@@ -1,0 +1,50 @@
+@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage-grotesque-700-latin.woff) format('woff');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage-grotesque-800-latin.woff) format('woff');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'DM Sans';src:url(fonts/dm-sans-500-latin.woff) format('woff');font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:'DM Sans';src:url(fonts/dm-sans-700-latin.woff) format('woff');font-weight:700;font-style:normal;font-display:block}
+/* The packs' shared base, put in front of every widget's own style.css when a pack is built. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img.emote { display: inline-block; vertical-align: middle; }
+/* Reduce motion (the widget's setting, or the computer's): entrances become short fades, and
+   nothing loops. A widget's own CSS can refine this under .reduce-motion. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 160ms !important;
+}
+
+/* Confetti: midnight plates with a gold ring, Bricolage Grotesque and DM Sans. */
+.w { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500; color: #FFF8E6; }
+.disp { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; }
+.stage { position: absolute; inset: 0; }
+.pl { position: absolute; background: var(--plate); box-shadow: inset 0 0 0 2px rgba(247,201,72,.55), 0 10px 28px rgba(0,0,0,.4); animation: cf-pop .35s ease-out both; }
+.tag { display: inline-block; flex: none; background: var(--acc); color: var(--on); border-radius: 8px; padding: 0 12px; font-size: calc(20px * var(--s)); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; white-space: nowrap; }
+.mist { color: #B9C0E8; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc { position: absolute; left: 0; top: 0; }
+@keyframes cf-pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes cf-fade { from { opacity: 0; } to { opacity: 1; } }
+.reduce-motion .pl { animation: cf-fade .2s both !important; }
+
+.card { left: 130px; top: 190px; width: 740px; height: 220px; border-radius: 22px; padding: 16px 22px; display: flex; align-items: center; gap: 22px; opacity: 0; transform: scale(.92); animation: none; }
+.card.on { opacity: 1; transform: none; transition: opacity .35s ease-out, transform .35s ease-out; }
+.card.off { opacity: 0; transition: opacity .25s ease-in; }
+.badge { width: 118px; height: 118px; border-radius: 50%; background: var(--acc); flex: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px rgba(247,201,72,.25); }
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.amt { font-size: calc(44px * var(--s)); color: var(--acc); line-height: 1; }
+.who { font-size: calc(46px * var(--s)); line-height: 1.05; }
+.line { font-size: calc(24px * var(--s)); }
+.msg { background: rgba(6,9,36,.8); border-radius: 12px; padding: 6px 14px; font-size: calc(22px * var(--s)); line-height: 1.25; overflow: hidden; max-height: 2.6em; overflow-wrap: anywhere; }
+.msg:empty { display: none; }
+.msg img.emote { height: 1.3em; }
+.burst { position: absolute; inset: 0; transition: opacity .3s ease; }
+.burst.off { opacity: 0; }
+.burst .pc { opacity: 0; animation: pc-fly .7s cubic-bezier(.15,.8,.25,1) both; animation-delay: var(--d); }
+@keyframes pc-fly { from { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0deg); } 20% { opacity: 1; } to { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--r)); } }
+@keyframes pc-still { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.reduce-motion .card.on, .reduce-motion .card.off { transform: none; }
+.reduce-motion .card { animation: none !important; }
+.reduce-motion .burst .pc { animation: pc-still 1.4s both !important; transform: translate(var(--tx), var(--ty)) rotate(var(--r)); }

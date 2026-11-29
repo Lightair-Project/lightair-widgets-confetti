@@ -1,0 +1,137 @@
+{
+ "occasion": {
+  "type": "dropdown",
+  "label": "Occasion",
+  "value": "newyear",
+  "options": {
+   "newyear": "New Year",
+   "anniversary": "Anniversary",
+   "birthday": "Birthday"
+  },
+  "group": "Countdown"
+ },
+ "yearCount": {
+  "type": "number",
+  "label": "Year (or which anniversary)",
+  "value": 2027,
+  "min": 1,
+  "max": 2100,
+  "group": "Countdown"
+ },
+ "title": {
+  "type": "text",
+  "label": "Title (empty: made from the occasion)",
+  "value": "",
+  "group": "Countdown"
+ },
+ "mode": {
+  "type": "dropdown",
+  "label": "Counts down",
+  "value": "until",
+  "options": {
+   "until": "Until a date and time",
+   "length": "For a length of time"
+  },
+  "group": "Countdown"
+ },
+ "until": {
+  "type": "text",
+  "label": "Until (e.g. 2027-01-01 00:00)",
+  "value": "2027-01-01 00:00",
+  "group": "Countdown"
+ },
+ "timeZone": {
+  "type": "text",
+  "label": "Time zone (e.g. America/Chicago; empty: this computer's)",
+  "value": "",
+  "group": "Countdown"
+ },
+ "zoneName": {
+  "type": "text",
+  "label": "Time zone as shown (empty: made from it)",
+  "value": "",
+  "group": "Countdown"
+ },
+ "caption": {
+  "type": "text",
+  "label": "Small words ({zone} is the time zone)",
+  "value": "midnight in {zone}",
+  "group": "Countdown"
+ },
+ "minutes": {
+  "type": "number",
+  "label": "Minutes (for a length of time)",
+  "value": 10,
+  "min": 1,
+  "group": "Countdown"
+ },
+ "doneText": {
+  "type": "text",
+  "label": "When it ends",
+  "value": "Happy New Year!",
+  "group": "Countdown"
+ },
+ "hoursWord": {
+  "type": "text",
+  "label": "Hours",
+  "value": "hours",
+  "group": "Countdown"
+ },
+ "minutesWord": {
+  "type": "text",
+  "label": "Minutes",
+  "value": "minutes",
+  "group": "Countdown"
+ },
+ "secondsWord": {
+  "type": "text",
+  "label": "Seconds",
+  "value": "seconds",
+  "group": "Countdown"
+ },
+ "start": {
+  "type": "button",
+  "label": "Start",
+  "group": "Countdown"
+ },
+ "pause": {
+  "type": "button",
+  "label": "Pause",
+  "group": "Countdown"
+ },
+ "reset": {
+  "type": "button",
+  "label": "Reset",
+  "group": "Countdown"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Accent",
+  "value": "#F7C948",
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Plate opacity",
+  "value": 94,
+  "min": 50,
+  "max": 100,
+  "step": 1,
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 140,
+  "step": 5,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}
